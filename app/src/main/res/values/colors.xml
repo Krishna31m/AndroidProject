@@ -58,4 +58,11 @@
     <color name="priority_high">#FF5722</color>
     <color name="priority_critical">#D32F2F</color>
 
+    <!-- Alert Type Colors -->
+    <color name="alert_info">#2196F3</color>       <!-- Blue - Normal info -->
+    <color name="alert_success">#4CAF50</color>    <!-- Green - Good news -->
+    <color name="alert_warning">#FF9800</color>    <!-- Orange - Warning -->
+    <color name="alert_urgent">#F44336</color>     <!-- Red - Urgent/Critical -->
+    <color name="gray_light">#F5F5F5</color>
+
 </resources>

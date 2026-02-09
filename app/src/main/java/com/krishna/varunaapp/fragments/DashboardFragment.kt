@@ -9,10 +9,11 @@ import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.krishna.varunaapp.R
 import com.krishna.varunaapp.activities.AlertActivity
-import com.krishna.varunaapp.activities.EducationActivity
+import com.krishna.varunaapp.activities.InformationActivity
 import com.krishna.varunaapp.activities.HealthReportsListActivity
 import com.krishna.varunaapp.activities.VillageListActivity
 import com.krishna.varunaapp.databinding.FragmentDashboardBinding
+import com.krishna.varunaapp.activities.WaterReferenceActivity
 
 class DashboardFragment : Fragment() {
 
@@ -57,9 +58,21 @@ class DashboardFragment : Fragment() {
 
         // -------- EDUCATION (Optional later) -----------
         binding.cardEducation.setOnClickListener {
-            val intent = Intent(requireContext(), EducationActivity::class.java)
+            val intent = Intent(requireContext(), InformationActivity::class.java)
             startActivity(intent)
         }
+
+//        Water csv file format information
+        binding.cardWaterReference.setOnClickListener {
+            val intent = Intent(requireContext(), WaterReferenceActivity::class.java)
+            startActivity(intent)
+        }
+
+        // chat bot
+//        binding.cardChatBotRefrence.setOnClickListener {
+//            val intent = Intent(requireContext(), ChatActivity::class.java)
+//            startActivity(intent)
+//        }
     }
 
     override fun onDestroyView() {

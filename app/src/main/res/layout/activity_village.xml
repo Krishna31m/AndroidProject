@@ -35,6 +35,75 @@
                 android:textColor="?attr/colorPrimary"
                 android:gravity="center" />
 
+            <!-- Health Report Section -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:cardElevation="4dp"
+                app:cardCornerRadius="8dp"
+                app:cardBackgroundColor="#E3F2FD">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingBottom="8dp">
+
+                        <ImageView
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:src="@android:drawable/ic_menu_add"
+                            android:tint="#2196F3"
+                            android:layout_marginEnd="12dp" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Health Reports"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:textColor="#1976D2" />
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Track water-related health issues in the village"
+                        android:textSize="14sp"
+                        android:paddingBottom="12dp"
+                        android:textColor="#616161" />
+
+                    <Button
+                        android:id="@+id/btnAddHealthReport"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Add Health Report"
+                        android:backgroundTint="#2196F3" />
+
+                    <Button
+                        android:id="@+id/btnViewHealthReports"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="View All Health Reports"
+                        android:layout_marginTop="8dp"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        app:strokeColor="#2196F3" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+
             <!-- Water Test Section -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
@@ -106,74 +175,6 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
                         android:minHeight="200dp" />
-
-                </LinearLayout>
-
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- Health Report Section -->
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                app:cardElevation="4dp"
-                app:cardCornerRadius="8dp"
-                app:cardBackgroundColor="#E3F2FD">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical"
-                        android:paddingBottom="8dp">
-
-                        <ImageView
-                            android:layout_width="32dp"
-                            android:layout_height="32dp"
-                            android:src="@android:drawable/ic_menu_add"
-                            android:tint="#2196F3"
-                            android:layout_marginEnd="12dp" />
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="Health Reports"
-                            android:textSize="18sp"
-                            android:textStyle="bold"
-                            android:textColor="#1976D2" />
-
-                    </LinearLayout>
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Track water-related health issues in the village"
-                        android:textSize="14sp"
-                        android:paddingBottom="12dp"
-                        android:textColor="#616161" />
-
-                    <Button
-                        android:id="@+id/btnAddHealthReport"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Add Health Report"
-                        android:backgroundTint="#2196F3" />
-
-                    <Button
-                        android:id="@+id/btnViewHealthReports"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="View All Health Reports"
-                        android:layout_marginTop="8dp"
-                        style="@style/Widget.Material3.Button.OutlinedButton"
-                        app:strokeColor="#2196F3" />
 
                 </LinearLayout>
 

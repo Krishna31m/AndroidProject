@@ -17,7 +17,8 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.VarunaApp"
-        tools:targetApi="34">
+        tools:targetApi="34"
+        android:networkSecurityConfig="@xml/network_security_config">
 
         <!-- REQUIRED for viewing PDF from Base64 -->
         <provider
@@ -52,7 +53,11 @@
         <activity android:name=".activities.ViewReportsActivity" />
         <activity android:name=".activities.HealthReportsListActivity" />
         <activity android:name=".activities.AlertActivity" />
-        <activity android:name=".activities.EducationActivity" />
+        <activity android:name=".activities.InformationActivity" />
+        <activity android:name=".activities.WaterReferenceActivity" />
+
+
+
 
         <!-- Firebase basics -->
         <meta-data
