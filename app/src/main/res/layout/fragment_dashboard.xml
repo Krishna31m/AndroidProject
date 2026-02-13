@@ -12,7 +12,7 @@
         android:layout_height="wrap_content">
 
         <TextView
-            android:text="Welcome to Varuna"
+            android:text="@string/welcome_title"
             android:textSize="24sp"
             android:textStyle="bold"
             android:paddingBottom="4dp"
@@ -20,7 +20,7 @@
             android:layout_height="wrap_content" />
 
         <TextView
-            android:text="Health &amp; Water Quality Monitoring"
+            android:text="@string/welcome_subtitle"
             android:textColor="#777"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -57,14 +57,14 @@
                     android:layout_height="wrap_content">
 
                     <TextView
-                        android:text="Village Report"
+                        android:text="@string/village_report_title"
                         android:textSize="18sp"
                         android:textStyle="bold"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
 
                     <TextView
-                        android:text="Report patient symptoms"
+                        android:text="@string/village_report_desc"
                         android:textSize="14sp"
                         android:textColor="#666"
                         android:layout_width="wrap_content"
@@ -109,14 +109,14 @@
                     android:layout_height="wrap_content">
 
                     <TextView
-                        android:text="Water Quality"
+                        android:text="@string/water_quality_title"
                         android:textSize="18sp"
                         android:textStyle="bold"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
 
                     <TextView
-                        android:text="Test water quality"
+                        android:text="@string/water_quality_desc"
                         android:textSize="14sp"
                         android:textColor="#666"
                         android:layout_width="wrap_content"
@@ -161,14 +161,14 @@
                     android:layout_height="wrap_content">
 
                     <TextView
-                        android:text="Alerts"
+                        android:text="@string/alerts_title"
                         android:textSize="18sp"
                         android:textStyle="bold"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
 
                     <TextView
-                        android:text="View health alerts"
+                        android:text="@string/alerts_desc"
                         android:textSize="14sp"
                         android:textColor="#666"
                         android:layout_width="wrap_content"
@@ -212,14 +212,14 @@
                     android:layout_height="wrap_content">
 
                     <TextView
-                        android:text="Information"
+                        android:text="@string/education_title"
                         android:textSize="18sp"
                         android:textStyle="bold"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
 
                     <TextView
-                        android:text="Learn hygiene practices"
+                        android:text="@string/education_desc"
                         android:textSize="14sp"
                         android:textColor="#666"
                         android:layout_width="wrap_content"
@@ -262,14 +262,14 @@
                     android:layout_height="wrap_content">
 
                     <TextView
-                        android:text="Refrence water test format"
+                        android:text="@string/water_reference_title"
                         android:textSize="18sp"
                         android:textStyle="bold"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
 
                     <TextView
-                        android:text="Upload data given csv format only"
+                        android:text="@string/water_reference_desc"
                         android:textSize="14sp"
                         android:textColor="#666"
                         android:layout_width="wrap_content"
@@ -312,14 +312,14 @@
                     android:layout_height="wrap_content">
 
                     <TextView
-                        android:text="Chat Bot"
+                        android:text="@string/chatbot_title"
                         android:textSize="18sp"
                         android:textStyle="bold"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
 
                     <TextView
-                        android:text="Bot Assistant"
+                        android:text="@string/chatbot_desc"
                         android:textSize="14sp"
                         android:textColor="#666"
                         android:layout_width="wrap_content"

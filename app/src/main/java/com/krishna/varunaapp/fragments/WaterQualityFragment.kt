@@ -86,6 +86,7 @@
                 .orderBy(FieldPath.documentId())
                 .get()
                 .addOnSuccessListener { snap ->
+                    if (_binding == null) return@addOnSuccessListener
                     villages.clear()
                     for (doc in snap.documents) {
                         villages.add(doc.id)
@@ -108,6 +109,7 @@
                     })
                 }
                 .addOnFailureListener {
+                    if (context == null) return@addOnFailureListener
                     Toast.makeText(requireContext(), "Failed to load villages", Toast.LENGTH_SHORT).show()
                 }
         }
@@ -116,6 +118,7 @@
             val uid = auth.currentUser?.uid ?: return
             db.collection("users").document(uid).get()
                 .addOnSuccessListener {
+                    if (_binding == null) return@addOnSuccessListener
                     userRole = it.getString("role") ?: "GeneralUser"
                     binding.btnUploadCSV.visibility = if (userRole == "GeneralUser") View.GONE else View.VISIBLE
                 }
@@ -128,6 +131,7 @@
                 .orderBy("createdAt", Query.Direction.ASCENDING)
                 .get()
                 .addOnSuccessListener { snap ->
+                    if (_binding == null) return@addOnSuccessListener
                     tables.clear()
                     for (doc in snap.documents) {
                         val table = doc.toObject(WaterTestTable::class.java)
@@ -184,11 +188,13 @@
                     .collection("water_tables")
                     .add(table)
                     .addOnSuccessListener {
+                        if (_binding == null) return@addOnSuccessListener
                         Toast.makeText(requireContext(), "CSV Uploaded", Toast.LENGTH_SHORT).show()
                         fetchTablesForVillage(selectedVillage)
                     }
 
             } catch (e: Exception) {
+                if (context == null) return
                 Toast.makeText(requireContext(), "Error reading CSV", Toast.LENGTH_SHORT).show()
             }
         }

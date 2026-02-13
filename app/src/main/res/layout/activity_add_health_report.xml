@@ -29,7 +29,7 @@
                 android:id="@+id/tvVillageName"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Health Report"
+                android:text="@string/health_report_title"
                 android:textSize="20sp"
                 android:textStyle="bold"
                 android:paddingBottom="16dp" />

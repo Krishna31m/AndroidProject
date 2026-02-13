@@ -19,7 +19,7 @@
         android:id="@+id/tvHeaderUsername"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Welcome, User"
+        android:text="Welcome to Varuna"
         android:textColor="@color/colorOnPrimary"
         android:textSize="18sp"
         android:textStyle="bold" />
