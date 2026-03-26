@@ -1,9 +1,13 @@
 package com.krishna.varunaapp.data.local
 
+import android.content.Context
 import androidx.room.Dao
+import androidx.room.Database
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Room
+import androidx.room.RoomDatabase
 
 @Dao
 interface DiseaseDao {
@@ -19,3 +23,4 @@ interface DiseaseDao {
     @Query("DELETE FROM diseases")
     suspend fun clearAll()
 }
+

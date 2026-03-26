@@ -4,11 +4,16 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.GravityCompat
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.findNavController
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.krishna.varunaapp.R
 import com.krishna.varunaapp.databinding.ActivityMainBinding
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.tasks.await
+import kotlinx.coroutines.withContext
 
 class MainActivity : AppCompatActivity() {
 
@@ -30,34 +35,26 @@ class MainActivity : AppCompatActivity() {
             binding.drawerLayout.openDrawer(GravityCompat.START)
         }
 
-        loadUserRole()
+        loadUserRoleAsync()
 
         val nav = findNavController(R.id.nav_host_fragment)
 
-        // ------ BOTTOM NAVIGATION ------
         binding.bottomNav.setOnItemSelectedListener { item ->
             when (item.itemId) {
-
                 R.id.menu_dashboard -> nav.navigate(R.id.dashboardFragment)
-
                 R.id.menu_water -> nav.navigate(R.id.waterQualityFragment)
-
                 R.id.menu_reports -> {
                     val intent = Intent(this, VillageListActivity::class.java)
                     startActivity(intent)
                 }
-
                 R.id.menu_profile -> nav.navigate(R.id.profileFragment)
             }
             true
         }
 
-        // ------ DRAWER MENU ------
         binding.navigationView.setNavigationItemSelectedListener { menuItem ->
             when (menuItem.itemId) {
-
                 R.id.nav_profile -> nav.navigate(R.id.profileFragment)
-
                 R.id.nav_help -> {
                     if (userRole == "HealthReport") {
                         nav.navigate(R.id.helpRequestsFragment)
@@ -65,34 +62,138 @@ class MainActivity : AppCompatActivity() {
                         nav.navigate(R.id.helpRequestsFragment)
                     }
                 }
-
                 R.id.nav_logout -> {
                     auth.signOut()
                     startActivity(Intent(this, LoginActivity::class.java))
                     finishAffinity()
                 }
             }
-
             binding.drawerLayout.closeDrawer(GravityCompat.START)
             true
         }
     }
 
-    private fun loadUserRole() {
+    private fun loadUserRoleAsync() {
         val uid = auth.currentUser?.uid ?: return
-        db.collection("users").document(uid).get()
-            .addOnSuccessListener { doc ->
-                userRole = doc.getString("role") ?: "GeneralUser"
 
-                val menu = binding.navigationView.menu
-                val helpItem = menu.findItem(R.id.nav_help)
+        lifecycleScope.launch {
+            try {
+                val role = withContext(Dispatchers.IO) {
+                    db.collection("users").document(uid).get().await().getString("role") ?: "GeneralUser"
+                }
 
-                helpItem.title =
-                    if (userRole == "HealthReport") "Manage Help Requests"
-                    else "Help"
+                userRole = role
+                updateMenuForRole(role)
+
+            } catch (e: Exception) {
+                e.printStackTrace()
+                userRole = "GeneralUser"
             }
+        }
+    }
+
+    private fun updateMenuForRole(role: String) {
+        val menu = binding.navigationView.menu
+        val helpItem = menu.findItem(R.id.nav_help)
+        helpItem.title = if (role == "HealthReport") "Manage Help Requests" else "Help"
     }
 }
+
+//package com.krishna.varunaapp.activities
+//
+//import android.content.Intent
+//import android.os.Bundle
+//import androidx.appcompat.app.AppCompatActivity
+//import androidx.core.view.GravityCompat
+//import androidx.navigation.findNavController
+//import com.google.firebase.auth.FirebaseAuth
+//import com.google.firebase.firestore.FirebaseFirestore
+//import com.krishna.varunaapp.R
+//import com.krishna.varunaapp.databinding.ActivityMainBinding
+//
+//class MainActivity : AppCompatActivity() {
+//
+//    private lateinit var binding: ActivityMainBinding
+//    private lateinit var auth: FirebaseAuth
+//    private lateinit var db: FirebaseFirestore
+//    private var userRole: String = "GeneralUser"
+//
+//    override fun onCreate(savedInstanceState: Bundle?) {
+//        super.onCreate(savedInstanceState)
+//        binding = ActivityMainBinding.inflate(layoutInflater)
+//        setContentView(binding.root)
+//
+//        auth = FirebaseAuth.getInstance()
+//        db = FirebaseFirestore.getInstance()
+//
+//        setSupportActionBar(binding.toolbar)
+//        binding.toolbar.setNavigationOnClickListener {
+//            binding.drawerLayout.openDrawer(GravityCompat.START)
+//        }
+//
+//        loadUserRole()
+//
+//        val nav = findNavController(R.id.nav_host_fragment)
+//
+//        // ------ BOTTOM NAVIGATION ------
+//        binding.bottomNav.setOnItemSelectedListener { item ->
+//            when (item.itemId) {
+//
+//                R.id.menu_dashboard -> nav.navigate(R.id.dashboardFragment)
+//
+//                R.id.menu_water -> nav.navigate(R.id.waterQualityFragment)
+//
+//                R.id.menu_reports -> {
+//                    val intent = Intent(this, VillageListActivity::class.java)
+//                    startActivity(intent)
+//                }
+//
+//                R.id.menu_profile -> nav.navigate(R.id.profileFragment)
+//            }
+//            true
+//        }
+//
+//        // ------ DRAWER MENU ------
+//        binding.navigationView.setNavigationItemSelectedListener { menuItem ->
+//            when (menuItem.itemId) {
+//
+//                R.id.nav_profile -> nav.navigate(R.id.profileFragment)
+//
+//                R.id.nav_help -> {
+//                    if (userRole == "HealthReport") {
+//                        nav.navigate(R.id.helpRequestsFragment)
+//                    } else {
+//                        nav.navigate(R.id.helpRequestsFragment)
+//                    }
+//                }
+//
+//                R.id.nav_logout -> {
+//                    auth.signOut()
+//                    startActivity(Intent(this, LoginActivity::class.java))
+//                    finishAffinity()
+//                }
+//            }
+//
+//            binding.drawerLayout.closeDrawer(GravityCompat.START)
+//            true
+//        }
+//    }
+//
+//    private fun loadUserRole() {
+//        val uid = auth.currentUser?.uid ?: return
+//        db.collection("users").document(uid).get()
+//            .addOnSuccessListener { doc ->
+//                userRole = doc.getString("role") ?: "GeneralUser"
+//
+//                val menu = binding.navigationView.menu
+//                val helpItem = menu.findItem(R.id.nav_help)
+//
+//                helpItem.title =
+//                    if (userRole == "HealthReport") "Manage Help Requests"
+//                    else "Help"
+//            }
+//    }
+//}
 
 
 //package com.krishna.varunaapp.activities

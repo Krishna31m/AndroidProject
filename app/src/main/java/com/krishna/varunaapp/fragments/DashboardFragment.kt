@@ -14,6 +14,7 @@ import com.krishna.varunaapp.activities.HealthReportsListActivity
 import com.krishna.varunaapp.activities.VillageListActivity
 import com.krishna.varunaapp.databinding.FragmentDashboardBinding
 import com.krishna.varunaapp.activities.WaterReferenceActivity
+import com.krishna.varunaapp.ui.ChatActivity
 
 class DashboardFragment : Fragment() {
 
@@ -68,11 +69,11 @@ class DashboardFragment : Fragment() {
             startActivity(intent)
         }
 
-        // chat bot
-//        binding.cardChatBotRefrence.setOnClickListener {
-//            val intent = Intent(requireContext(), ChatActivity::class.java)
-//            startActivity(intent)
-//        }
+         // chat bot
+        binding.cardChatBotRefrence.setOnClickListener {
+            val intent = Intent(requireContext(), ChatActivity::class.java)
+            startActivity(intent)
+        }
     }
 
     override fun onDestroyView() {

@@ -10,7 +10,8 @@ import com.google.android.material.card.MaterialCardView
 import com.krishna.varunaapp.R
 import com.krishna.varunaapp.models.HealthReport
 import java.text.SimpleDateFormat
-import java.util.*
+import java.util.Date
+import java.util.Locale
 
 class HealthReportAdapter(
     private val reports: List<HealthReport>,
