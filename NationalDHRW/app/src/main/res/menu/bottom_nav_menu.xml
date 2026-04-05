@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/homeFragment" android:title="Home" android:icon="@android:drawable/ic_menu_today"/>
+    <item android:id="@+id/recordsFragment" android:title="Records" android:icon="@android:drawable/ic_menu_agenda"/>
+    <item android:id="@+id/vitalsFragment" android:title="Vitals" android:icon="@android:drawable/ic_menu_compass"/>
+    <item android:id="@+id/qrFragment" android:title="Share" android:icon="@android:drawable/ic_menu_share"/>
+    <item android:id="@+id/profileFragment" android:title="Profile" android:icon="@android:drawable/ic_menu_myplaces"/>
+</menu>

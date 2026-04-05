@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_auth"
+    app:startDestination="@id/loginFragment">
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.ndhrw.ui.auth.login.LoginFragment"
+        android:label="Login"
+        tools:layout="@layout/fragment_login">
+        <action
+            android:id="@+id/action_loginFragment_to_registerFragment"
+            app:destination="@id/registerFragment" />
+        <action
+            android:id="@+id/action_loginFragment_to_roleSelectFragment"
+            app:destination="@id/roleSelectFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.ndhrw.presentation.auth.register.RegisterFragment"
+        android:label="Register"
+        tools:layout="@layout/fragment_register" />
+
+    <fragment
+        android:id="@+id/roleSelectFragment"
+        android:name="com.ndhrw.ui.auth.register.RoleSelectFragment"
+        android:label="Select Role"
+        tools:layout="@layout/fragment_role_select">
+        <action
+            android:id="@+id/action_roleSelect_to_registerPatient"
+            app:destination="@id/registerPatientFragment" />
+        <action
+            android:id="@+id/action_roleSelect_to_registerDoctor"
+            app:destination="@id/registerDoctorFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/registerPatientFragment"
+        android:name="com.ndhrw.ui.auth.register.RegisterPatientFragment"
+        android:label="Patient Registration"
+        tools:layout="@layout/fragment_register_patient" />
+
+    <fragment
+        android:id="@+id/registerDoctorFragment"
+        android:name="com.ndhrw.ui.auth.register.RegisterDoctorFragment"
+        android:label="Doctor Registration"
+        tools:layout="@layout/fragment_register_doctor" />
+
+</navigation>

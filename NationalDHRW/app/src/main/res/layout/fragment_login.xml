@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true" android:background="@color/background">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="24dp"
+        android:gravity="center_horizontal">
+        <View android:layout_width="0dp" android:layout_height="40dp"/>
+        <ImageView android:layout_width="80dp" android:layout_height="80dp"
+            android:src="@drawable/ic_health_cross" android:tint="@color/primary"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="NDHRW" android:textSize="28sp" android:textStyle="bold"
+            android:textColor="@color/primary" android:layout_marginTop="12dp"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Your Health. Your Wallet." android:textSize="14sp"
+            android:textColor="@color/text_secondary" android:layout_marginTop="4dp"/>
+        <View android:layout_width="0dp" android:layout_height="32dp"/>
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            app:cardElevation="4dp" app:cardCornerRadius="16dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="24dp">
+                <TextView android:id="@+id/tvLoginTitle"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Sign In" android:textSize="22sp" android:textStyle="bold"
+                    android:textColor="@color/text_primary"/>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:hint="Email" android:layout_marginTop="16dp" android:layout_marginBottom="12dp">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etEmail"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:inputType="textEmailAddress"/>
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:hint="Password" app:passwordToggleEnabled="true">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etPassword"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:inputType="textPassword"/>
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <TextView android:id="@+id/tvForgotPassword"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Forgot Password?" android:textColor="@color/primary"
+                    android:layout_gravity="end" android:padding="8dp" android:textSize="13sp"/>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnLogin"
+                    android:layout_width="match_parent" android:layout_height="56dp"
+                    android:text="Login" android:layout_marginTop="8dp"
+                    app:cornerRadius="12dp"/>
+
+                <ProgressBar android:id="@+id/progressBar"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_gravity="center" android:layout_marginTop="16dp"
+                    android:visibility="gone"/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <TextView android:id="@+id/tvRegister"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="New user? Register here"
+            android:textColor="@color/primary" android:textSize="14sp"
+            android:layout_marginTop="24dp" android:padding="8dp"/>
+    </LinearLayout>
+</ScrollView>

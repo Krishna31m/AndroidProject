@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/colorBackground">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Back Button + Title -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:paddingTop="16dp" android:layout_marginBottom="20dp">
+            <ImageButton android:id="@+id/btnBack" android:layout_width="40dp"
+                android:layout_height="40dp" android:src="@android:drawable/ic_menu_revert"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                app:tint="@color/textPrimary" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Share Health Records" android:textSize="20sp"
+                android:textColor="@color/textPrimary" android:textStyle="bold"
+                android:layout_marginStart="8dp" />
+        </LinearLayout>
+
+        <!-- Select Record Types Card -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            app:cardCornerRadius="16dp" app:cardElevation="4dp"
+            app:cardBackgroundColor="@color/white" android:layout_marginBottom="16dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="20dp">
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Select Records to Share" android:textSize="15sp"
+                    android:textColor="@color/textPrimary" android:textStyle="bold"
+                    android:layout_marginBottom="12dp" />
+
+                <com.google.android.material.checkbox.MaterialCheckBox android:id="@+id/cbPrescriptions"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="💊 Prescriptions" android:textSize="14sp"
+                    android:checked="true" />
+                <com.google.android.material.checkbox.MaterialCheckBox android:id="@+id/cbLabReports"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="🧪 Lab Reports" android:textSize="14sp" />
+                <com.google.android.material.checkbox.MaterialCheckBox android:id="@+id/cbScans"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="🩻 Scans / X-Rays" android:textSize="14sp" />
+                <com.google.android.material.checkbox.MaterialCheckBox android:id="@+id/cbVaccinations"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="💉 Vaccination Records" android:textSize="14sp" />
+                <com.google.android.material.checkbox.MaterialCheckBox android:id="@+id/cbDischarge"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="🏥 Discharge Summaries" android:textSize="14sp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Expiry & Purpose Card -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            app:cardCornerRadius="16dp" app:cardElevation="4dp"
+            app:cardBackgroundColor="@color/white" android:layout_marginBottom="16dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="20dp">
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="QR Valid For" android:textSize="15sp"
+                    android:textColor="@color/textPrimary" android:textStyle="bold"
+                    android:layout_marginBottom="8dp" />
+
+                <RadioGroup android:id="@+id/rgExpiry" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:orientation="horizontal">
+                    <com.google.android.material.radiobutton.MaterialRadioButton
+                        android:id="@+id/rb30min" android:layout_width="0dp"
+                        android:layout_height="wrap_content" android:layout_weight="1"
+                        android:text="30 min" />
+                    <com.google.android.material.radiobutton.MaterialRadioButton
+                        android:id="@+id/rb1hr" android:layout_width="0dp"
+                        android:layout_height="wrap_content" android:layout_weight="1"
+                        android:text="1 hour" android:checked="true" />
+                    <com.google.android.material.radiobutton.MaterialRadioButton
+                        android:id="@+id/rb2hr" android:layout_width="0dp"
+                        android:layout_height="wrap_content" android:layout_weight="1"
+                        android:text="2 hours" />
+                </RadioGroup>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    style="@style/TextInputStyle" android:hint="Purpose (e.g. Consultation)"
+                    android:layout_marginTop="16dp">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etPurpose" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Generate Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnGenerateQR" style="@style/ButtonPrimary"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Generate QR Code" android:layout_marginBottom="16dp" />
+
+        <ProgressBar android:id="@+id/progressBar" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:visibility="gone"
+            android:layout_gravity="center" />
+
+        <!-- QR Display Card -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/qrCard" android:layout_width="match_parent"
+            android:layout_height="wrap_content" app:cardCornerRadius="20dp"
+            app:cardElevation="8dp" app:cardBackgroundColor="@color/white"
+            android:visibility="gone" android:layout_marginBottom="20dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="24dp" android:gravity="center">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Scan this QR code" android:textSize="16sp"
+                    android:textColor="@color/textPrimary" android:textStyle="bold"
+                    android:layout_marginBottom="16dp" />
+                <ImageView android:id="@+id/ivQrCode" android:layout_width="250dp"
+                    android:layout_height="250dp" android:scaleType="fitCenter" />
+                <TextView android:id="@+id/tvQrInstructions" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Show this QR to your doctor to grant access to selected records"
+                    android:textSize="12sp" android:textColor="@color/textSecondary"
+                    android:gravity="center"
+                    android:layout_marginTop="16dp" android:visibility="gone" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+</ScrollView>

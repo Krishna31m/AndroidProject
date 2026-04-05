@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_main"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.ndhrw.ui.home.HomeFragment"
+        android:label="Home"
+        tools:layout="@layout/fragment_home">
+        <action
+            android:id="@+id/action_homeFragment_to_recordDetailFragment"
+            app:destination="@id/recordDetailFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_addRecordFragment"
+            app:destination="@id/addRecordFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_qrGenerateFragment"
+            app:destination="@id/qrGenerateFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_vitalsFragment"
+            app:destination="@id/vitalsFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_medicationsFragment"
+            app:destination="@id/recordsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/doctorPortalFragment"
+        android:name="com.ndhrw.ui.doctor.DoctorPortalFragment"
+        android:label="Doctor Portal"
+        tools:layout="@layout/fragment_doctor_portal" />
+
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="com.ndhrw.presentation.dashboard.DashboardFragment"
+        android:label="Dashboard"
+        tools:layout="@layout/fragment_dashboard">
+        <action android:id="@+id/action_dashboard_to_records" app:destination="@id/recordsFragment"/>
+        <action android:id="@+id/action_dashboard_to_vitals" app:destination="@id/vitalsFragment"/>
+        <action android:id="@+id/action_dashboard_to_emergency" app:destination="@id/emergencyFragment"/>
+        <action android:id="@+id/action_dashboard_to_qr" app:destination="@id/qrFragment"/>
+        <action android:id="@+id/action_dashboard_to_addRecord" app:destination="@id/addRecordFragment"/>
+    </fragment>
+
+    <fragment android:id="@+id/recordsFragment"
+        android:name="com.ndhrw.presentation.records.list.RecordsFragment"
+        android:label="Health Wallet">
+        <action android:id="@+id/action_records_to_addRecord" app:destination="@id/addRecordFragment"/>
+        <action android:id="@+id/action_records_to_recordDetail"
+            app:destination="@id/recordDetailFragment">
+            <argument android:name="recordId" app:argType="string"/>
+        </action>
+    </fragment>
+
+    <fragment android:id="@+id/walletFragment"
+        android:name="com.ndhrw.ui.wallet.WalletFragment"
+        android:label="Wallet"
+        tools:layout="@layout/fragment_wallet">
+        <action android:id="@+id/action_walletFragment_to_addRecordFragment"
+            app:destination="@id/addRecordFragment"/>
+    </fragment>
+
+    <fragment android:id="@+id/vitalsFragment"
+        android:name="com.ndhrw.presentation.vitals.VitalsFragment"
+        android:label="Vitals"/>
+
+    <fragment android:id="@+id/qrFragment"
+        android:name="com.ndhrw.presentation.qr.QRFragment"
+        android:label="Share Records"/>
+
+    <fragment
+        android:id="@+id/qrGenerateFragment"
+        android:name="com.ndhrw.ui.qr.QRGenerateFragment"
+        android:label="QR Code"
+        tools:layout="@layout/fragment_qr_generate" />
+
+    <fragment android:id="@+id/addRecordFragment"
+        android:name="com.ndhrw.presentation.records.add.AddRecordFragment"
+        android:label="Add Record"/>
+
+    <fragment android:id="@+id/recordDetailFragment"
+        android:name="com.ndhrw.presentation.records.detail.RecordDetailFragment"
+        android:label="Record Detail">
+        <argument android:name="recordId" app:argType="string"/>
+    </fragment>
+
+    <fragment android:id="@+id/emergencyFragment"
+        android:name="com.ndhrw.presentation.emergency.EmergencyFragment"
+        android:label="Emergency"/>
+
+    <fragment android:id="@+id/profileFragment"
+        android:name="com.ndhrw.presentation.profile.ProfileFragment"
+        android:label="Profile"/>
+
+</navigation>

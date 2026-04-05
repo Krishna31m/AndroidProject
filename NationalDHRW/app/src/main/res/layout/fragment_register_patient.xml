@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/colorBackground">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Create Patient Profile"
+            android:textSize="24sp"
+            android:textColor="@color/textPrimary"
+            android:textStyle="bold"
+            android:paddingTop="24dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Your Health ID will be generated automatically"
+            android:textSize="13sp"
+            android:textColor="@color/textSecondary"
+            android:layout_marginBottom="24dp" />
+
+        <!-- Personal Info Section -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Personal Information" android:textSize="15sp"
+            android:textColor="@color/colorPrimary" android:textStyle="bold"
+            android:layout_marginBottom="12dp" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilFullName" style="@style/TextInputStyle"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="Full Name *" app:startIconDrawable="@android:drawable/ic_menu_myplaces"
+            android:layout_marginBottom="12dp">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etFullName" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:inputType="textPersonName" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilDob" style="@style/TextInputStyle"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="Date of Birth *" app:startIconDrawable="@android:drawable/ic_menu_today"
+            app:endIconMode="custom" app:endIconDrawable="@android:drawable/ic_menu_today"
+            android:layout_marginBottom="12dp">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etDob" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:focusable="false"
+                android:clickable="true" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="12dp">
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilGender" style="@style/TextInputStyle"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:hint="Gender"
+                android:layout_marginEnd="8dp">
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                    android:id="@+id/actvGender" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilBloodGroup" style="@style/TextInputStyle"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:hint="Blood Group *">
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                    android:id="@+id/actvBloodGroup" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+            </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilEmail" style="@style/TextInputStyle"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="Email Address *" app:startIconDrawable="@android:drawable/ic_dialog_email"
+            android:layout_marginBottom="12dp">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etEmail" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:inputType="textEmailAddress" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilPassword" style="@style/TextInputStyle"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="Password *" app:startIconDrawable="@android:drawable/ic_lock_idle_lock"
+            app:passwordToggleEnabled="true"
+            android:layout_marginBottom="12dp">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etPassword" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:inputType="textPassword" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilAddress" style="@style/TextInputStyle"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="Address" app:startIconDrawable="@android:drawable/ic_menu_mylocation"
+            android:layout_marginBottom="24dp">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etAddress" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:inputType="textPostalAddress"
+                android:minLines="2" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Emergency Contact -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="🚨 Emergency Contact" android:textSize="15sp"
+            android:textColor="@color/colorEmergencyRed" android:textStyle="bold"
+            android:layout_marginBottom="12dp" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilEmergencyName" style="@style/TextInputStyle"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="Contact Name" app:startIconDrawable="@android:drawable/ic_menu_myplaces"
+            android:layout_marginBottom="12dp">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etEmergencyName" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:inputType="textPersonName" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="24dp">
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilEmergencyPhone" style="@style/TextInputStyle"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:hint="Contact Phone *"
+                android:layout_marginEnd="8dp">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etEmergencyPhone" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:inputType="phone"
+                    android:maxLength="10" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilRelation" style="@style/TextInputStyle"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:hint="Relation">
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                    android:id="@+id/actvRelation" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+            </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
+
+        <ProgressBar android:id="@+id/progressBar" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:visibility="gone"
+            android:layout_gravity="center" android:layout_marginBottom="8dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCreateProfile" style="@style/ButtonPrimary"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Create My Health Profile 🎉"
+            android:layout_marginBottom="32dp" />
+
+    </LinearLayout>
+</ScrollView>
